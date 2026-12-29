@@ -14,3 +14,4 @@ Layer 4 holds the atomic parts: small pieces of logic that take plain values and
 - [cA8 Read refusal](read-refusal.md)
 - [cA9 Version mismatch](version-mismatch.md)
 - [cA10 Vote value](vote-value.md)
+- [cA11 Read grant](read-grant.md)

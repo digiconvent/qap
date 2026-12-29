@@ -40,7 +40,11 @@ func newGuard() layer1.Guard {
 	for _, name := range intentNames {
 		intents[name] = stubIntent(name)
 	}
-	return layer1.New(layer1.Dependencies{CurrentUser: stubCurrentUser, Intents: intents})
+	return layer1.New(layer1.Dependencies{CurrentUser: stubCurrentUser, Intents: intents, UseGrant: stubUseGrant})
+}
+
+func stubUseGrant(user string, permissions []string) bool {
+	return user == "reader" && len(permissions) == 1 && permissions[0] == "library.book."+book+".read"
 }
 
 func passing(refuses bool) concepts.Handler {
@@ -151,6 +155,16 @@ func TestEndpoint_IdMustBeUuid(t *testing.T) {
 func TestEndpoint_RequiresPermissionWithoutIntentIsRefused(t *testing.T) {
 	if status, body := send(t, newGuard().RequiresPermission("library.book.{id}.delete"), "/books/:id", "/books/"+book, "alice", ""); status != 406 || !strings.Contains(body, "QAP intent header required") {
 		t.Errorf("got %d %q", status, body)
+	}
+}
+
+func TestEndpoint_RequiresPermissionReadsWithAGrant(t *testing.T) {
+	protection := newGuard().RequiresPermission("library.book.{id}.read")
+	if status, body := send(t, protection, "/books/:id", "/books/"+book, "reader", ""); status != 200 || body != "passed as reader" {
+		t.Errorf("reader: got %d %q", status, body)
+	}
+	if status, _ := send(t, protection, "/books/:id", "/books/"+book, "alice", ""); status != 406 {
+		t.Errorf("without a grant: got %d, want 406", status)
 	}
 }
 

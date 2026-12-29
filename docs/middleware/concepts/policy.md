@@ -18,6 +18,8 @@ A policy is a set of approval rules for a [Permission](../layer-4/permission.md)
 | withhold permitted | See [Withhold rule](../layer-4/withhold-rule.md) |
 | comments in audit | Whether the [Audit summary](../layer-4/audit-summary.md) includes comments |
 | anonymous | Whether the poll is anonymous, see [Anonymity](anonymity.md) |
+| read count | How many reads an approved read grants its author, the approved one included, see [Grants](../layer-3/grants.md) (optional) |
+| read seconds | How many seconds an approved read lets its author read again, see [Grants](../layer-3/grants.md) (optional) |
 
 A pending submission keeps the settings of the policy it was created under. A changed policy only applies to new submissions.
 
@@ -33,6 +35,7 @@ A pending submission keeps the settings of the policy it was created under. A ch
 - [B4 Eligibility](../layer-3/eligibility.md)
 - [B6 Poll evaluation](../layer-3/poll-evaluation.md)
 - [B10 Voter count](../layer-3/voter-count.md)
+- [B12 Grants](../layer-3/grants.md)
 - [C1 Anonymity](anonymity.md)
 - [C3 Errors](errors.md)
 - [C4 Extension](extension.md)

@@ -14,6 +14,8 @@ Turns a policy as the server sends it into [Policy settings](../concepts/policy-
 | `deadline_seconds` | `deadlineSeconds` |
 | `extension_seconds` | `extensionSeconds`, `null` when missing |
 | `withhold_permitted` | `withholdPermitted` |
+| `read_count` | `readCount`, `null` when missing |
+| `read_seconds` | `readSeconds`, `null` when missing |
 
 ---
 

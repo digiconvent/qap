@@ -28,9 +28,10 @@ type Clock struct {
 func Assemble(supplied Host, clock Clock) layer1.Guard {
 	store := layer3.NewStore()
 	layer3.StartCleanup(store, clock.Ticks, clock.Now)
+	grants := layer3.NewGrants(clock.Now)
 	eligible := layer3.Eligibility(supplied.IsMemberOf)
 	voterCount := layer3.VoterCount(supplied.CountMembersOf)
-	execute := layer3.NewExecution(layer3.ExecutionDependencies{Store: store, Executor: layer3.CarryOut, AuditTrail: supplied.AuditTrail, Now: clock.Now})
+	execute := layer3.NewExecution(layer3.ExecutionDependencies{Store: store, Executor: layer3.CarryOut, AuditTrail: supplied.AuditTrail, GiveGrant: grants.Give, Now: clock.Now})
 	reject := layer3.NewRejection(layer3.RejectionDependencies{Store: store, AuditTrail: supplied.AuditTrail, Now: clock.Now})
 	deadlines := layer3.NewDeadlineTimer(layer3.DeadlineTimerDependencies{
 		AfterFunc: clock.AfterFunc,
@@ -59,8 +60,9 @@ func Assemble(supplied Host, clock Clock) layer1.Guard {
 		Execute:          execute,
 		Reject:           reject,
 		RecordWithdrawal: layer3.NewWithdrawal(layer3.WithdrawalDependencies{AuditTrail: supplied.AuditTrail, Now: clock.Now}),
+		FindGrant:        grants.Find,
 		Version:          layer4.Version,
 	})
 
-	return layer1.New(layer1.Dependencies{CurrentUser: supplied.CurrentUser, Intents: intents.Handlers()})
+	return layer1.New(layer1.Dependencies{CurrentUser: supplied.CurrentUser, Intents: intents.Handlers(), UseGrant: grants.Use})
 }

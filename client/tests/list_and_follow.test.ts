@@ -28,7 +28,7 @@ describe('follow', () => {
 
   it('is refused for an unknown id', async () => {
     const fake = fakeSend()
-    fake.answer(404, { error: 'Submission state does not exist' })
+    fake.answer(404, { detail: 'Submission state does not exist' })
     expect(await openEndpoint({ path: '/x', method: 'POST', send: fake.send }).follow('qap_404')).toMatchObject({ kind: 'refused', status: 404 })
   })
 })

@@ -15,3 +15,4 @@ Layer 3 holds the parts the intents are built from: deciding a submission, settl
 - [B9 Store](store.md)
 - [B10 Voter count](voter-count.md)
 - [B11 Withdrawal](withdrawal.md)
+- [B12 Grants](grants.md)

@@ -19,7 +19,23 @@ describe('discover', () => {
     if (discovered.kind !== 'discovered') return
     expect(discovered.permission).toBe('iam.user.create')
     expect(discovered.version).toBe(version)
-    expect(discovered.policies).toEqual([{ id: 'peer review', name: 'peer review', favourThreshold: 2, againstThreshold: null, quorum: null, deadlineSeconds: 60, extensionSeconds: 30, withholdPermitted: false }])
+    expect(discovered.policies).toEqual([{ id: 'peer review', name: 'peer review', favourThreshold: 2, againstThreshold: null, quorum: null, deadlineSeconds: 60, extensionSeconds: 30, withholdPermitted: false, readCount: null, readSeconds: null }])
+    expect(discovered.grant).toBeNull()
+  })
+
+  it('reads the read settings of a policy and the grant the user holds', async () => {
+    const fake = fakeSend()
+    fake.answer(200, {
+      endpoint: '/api/iam/user/1/history',
+      permission: 'iam.user.history',
+      policies: [{ id: 'three reads', name: 'three reads', favour_threshold: 1, against_threshold: null, quorum: null, deadline_seconds: null, withhold_permitted: false, read_count: 3, read_seconds: null }],
+      grant: { reads_left: 2, until: null },
+    }, speaksThisVersion)
+    const discovered = await openEndpoint({ path: '/api/iam/user/1/history', method: 'GET', send: fake.send }).discover()
+
+    if (discovered.kind !== 'discovered') throw new Error('expected discovered')
+    expect(discovered.policies[0]).toMatchObject({ readCount: 3, readSeconds: null })
+    expect(discovered.grant).toEqual({ readsLeft: 2, until: null })
   })
 
   it('reads a missing extension as null', async () => {

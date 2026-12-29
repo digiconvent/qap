@@ -4,6 +4,6 @@ export async function readBody(response: Response): Promise<unknown> {
   try {
     return JSON.parse(text)
   } catch {
-    return { error: text }
+    return { detail: text }
   }
 }

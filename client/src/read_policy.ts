@@ -10,5 +10,7 @@ export function readPolicy(policy: WirePolicy): PolicySettings {
     deadlineSeconds: policy.deadline_seconds,
     extensionSeconds: policy.extension_seconds ?? null,
     withholdPermitted: policy.withhold_permitted,
+    readCount: policy.read_count ?? null,
+    readSeconds: policy.read_seconds ?? null,
   }
 }

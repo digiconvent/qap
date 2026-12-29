@@ -16,6 +16,7 @@ The user id that the [Current user](../host/current-user.md) gave when the submi
 - [A2 Authorship](../layer-4/authorship.md)
 - [A11 Submission view](../layer-4/submission-view.md)
 - [A14 Vote recording](../layer-4/vote-recording.md)
+- [B12 Grants](../layer-3/grants.md)
 - [C1 Anonymity](anonymity.md)
 - [C5 Policy](policy.md)
 - [C7 Request](request.md)

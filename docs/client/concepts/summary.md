@@ -14,3 +14,4 @@ The concepts are the values that states carry and moves take: the options of an 
 - [cC8 Submission state](submission-state.md)
 - [cC9 Version](version.md)
 - [cC10 Vote choice](vote-choice.md)
+- [cC11 Grant](grant.md)

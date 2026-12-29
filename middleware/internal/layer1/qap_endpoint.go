@@ -20,6 +20,7 @@ type Protection interface {
 type Dependencies struct {
 	CurrentUser func(ctx fiber.Ctx) string
 	Intents     map[string]layer2.Handler
+	UseGrant    func(user string, permissions []string) bool
 }
 
 type guard struct {

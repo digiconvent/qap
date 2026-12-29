@@ -16,6 +16,7 @@ Only [Discover](../layer-2/discover.md) and [Submit](../layer-2/submit.md) resol
 
 **Referenced in:**
 
+- [B12 Grants](../layer-3/grants.md)
 - [C3 Errors](../concepts/errors.md)
 - [C5 Policy](../concepts/policy.md)
 - [C10 Submission](../concepts/submission.md)

@@ -53,7 +53,7 @@ func TestError_SendsStatusAndBody(t *testing.T) {
 	}
 	for _, c := range cases {
 		status, body := sent(t, c.err)
-		if status != c.status || body["error"] != c.message {
+		if status != c.status || body["detail"] != c.message {
 			t.Errorf("got %d %v, want %d %q", status, body, c.status, c.message)
 		}
 	}

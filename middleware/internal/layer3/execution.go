@@ -17,6 +17,7 @@ type ExecutionDependencies struct {
 	Store      ExecutionStore
 	Executor   func(s concepts.Submission) (concepts.Result, map[string]concepts.Change)
 	AuditTrail concepts.AuditTrail
+	GiveGrant  func(s concepts.Submission, now int64)
 	Now        func() time.Time
 }
 
@@ -39,6 +40,7 @@ func NewExecution(d ExecutionDependencies) func(s concepts.Submission) concepts.
 			summary.Changes = changes
 		}
 		d.AuditTrail.Record(summary)
+		d.GiveGrant(updated, now)
 		return updated
 	}
 }

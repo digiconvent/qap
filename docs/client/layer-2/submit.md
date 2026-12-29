@@ -20,6 +20,7 @@ const proposed = await endpoint.submit("the council's consent", JSON.stringify({
 
 **Referenced in:**
 
+- [cC11 Grant](../concepts/grant.md)
 - [cE1 Endpoint](../layer-1/endpoint.md)
 - [cS1 Discovered](../states/discovered.md)
 - [cS7 Refused](../states/refused.md)

@@ -6,7 +6,6 @@ import (
 
 	"github.com/digiconvent/qap/middleware/internal/concepts"
 	"github.com/digiconvent/qap/middleware/internal/layer2"
-	"github.com/digiconvent/qap/middleware/internal/layer4"
 	"github.com/gofiber/fiber/v3"
 )
 
@@ -23,14 +22,9 @@ func (g *guard) handle(ctx fiber.Ctx, intent string, handler layer2.Handler, per
 		return handler(ctx, layer2.Call{User: user, Endpoint: endpoint})
 	}
 
-	param := func(key string) string { return ctx.Params(key) }
-	resolved := make([]string, 0, len(permissions))
-	for _, permission := range permissions {
-		value, ok := layer4.ResolvePermission(permission, param)
-		if !ok {
-			return concepts.MisconfiguredRoute.Send(ctx)
-		}
-		resolved = append(resolved, strings.Clone(value))
+	resolved, ok := resolvePermissions(ctx, permissions)
+	if !ok {
+		return concepts.MisconfiguredRoute.Send(ctx)
 	}
 
 	return handler(ctx, layer2.Call{User: user, Permissions: resolved, Endpoint: endpoint})

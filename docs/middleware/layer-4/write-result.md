@@ -19,4 +19,5 @@ Writes the [Result](../concepts/result.md) of an [Endpoint](../host/endpoint.md)
 
 **Referenced in:**
 
+- [C3 Errors](../concepts/errors.md)
 - [E1 QAP endpoint](../layer-1/qap-endpoint.md)

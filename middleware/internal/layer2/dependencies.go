@@ -40,5 +40,6 @@ type Dependencies struct {
 	Execute          func(s concepts.Submission) concepts.Submission
 	Reject           func(s concepts.Submission) concepts.Submission
 	RecordWithdrawal func(s concepts.Submission)
+	FindGrant        func(user string, permissions []string) (concepts.Grant, bool)
 	Version          string
 }

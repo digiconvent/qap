@@ -65,13 +65,13 @@ describe('a pending submission', () => {
 
   it('is refused when someone else tries to withdraw it', async () => {
     const { fake, state } = await pending()
-    fake.answer(403, { error: 'Only the author can delete this submission' })
+    fake.answer(403, { detail: 'Only the author can delete this submission' })
     expect(await state.withdraw()).toEqual({ kind: 'refused', status: 403, message: 'Only the author can delete this submission', hint: undefined, acceptablePolicies: [], problems: {} })
   })
 
   it('is refused with the problems when the endpoint cannot carry out the request', async () => {
     const fake = fakeSend()
-    fake.answer(422, { error: 'the request cannot be carried out', problems: { title: ['is required'] } })
+    fake.answer(422, { detail: 'the request cannot be carried out', problems: { title: ['is required'] } })
     const refused = await openEndpoint({ path: '/x', method: 'POST', send: fake.send }).submit('peer review', '{}')
     expect(refused).toEqual({ kind: 'refused', status: 422, message: 'the request cannot be carried out', hint: undefined, acceptablePolicies: [], problems: { title: ['is required'] } })
   })

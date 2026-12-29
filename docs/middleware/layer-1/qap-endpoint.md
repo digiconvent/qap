@@ -11,7 +11,7 @@ Protects one route of the host application and runs its [Endpoint](../host/endpo
 | anonymous | `guard.AllowAnonymous().Run(endpoint)` | Runs the endpoint | Runs the endpoint; the intent is ignored |
 | authenticated | `guard.AllowAuthenticatedOrRequiresPermission().Run(endpoint)` | Runs the endpoint when logged in, otherwise [Unauthorized (401)](../concepts/errors.md#unauthorized-401) | Same as without |
 | authenticated or requires permission | `guard.AuthenticatedOrRequiresPermission(permissions...).Run(endpoint)` | Runs the endpoint when logged in, otherwise [Unauthorized (401)](../concepts/errors.md#unauthorized-401) | Handled by QAP, as below |
-| requires permission | `guard.RequiresPermission(permissions...).Run(endpoint)` | [Missing intent (406)](../concepts/errors.md#missing-intent-406) | Handled by QAP, as below |
+| requires permission | `guard.RequiresPermission(permissions...).Run(endpoint)` | Runs the endpoint for a `GET` by a user who holds a grant for the permission, see [Grants](../layer-3/grants.md), and uses one of its reads; otherwise [Missing intent (406)](../concepts/errors.md#missing-intent-406) | Handled by QAP, as below |
 
 The two protections that take permissions need at least one. Without, they panic when the route is set up, not on its first request.
 
@@ -33,5 +33,6 @@ Before anything else, a route parameter `id` must pass [Is UUID](../layer-4/is-u
 **Referenced in:**
 
 - [A5 Intent](../layer-4/intent.md)
+- [B12 Grants](../layer-3/grants.md)
 - [H2 Current user](../host/current-user.md)
 - [H7 Setup](../host/setup.md)

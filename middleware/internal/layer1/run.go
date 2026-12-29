@@ -22,6 +22,8 @@ func (p protection) Run(endpoint concepts.Handler) fiber.Handler {
 		header := ctx.Get(intentHeader)
 		handler, outcome := layer4.Intent(header, p.guard.dependencies.Intents)
 		switch {
+		case outcome == layer4.MissingIntent && p.access == intentOnly && p.guard.readWithGrant(ctx, p.permissions):
+			return p.guard.serve(ctx, endpoint)
 		case outcome == layer4.MissingIntent && p.access == intentOnly:
 			return concepts.MissingIntent.Send(ctx)
 		case outcome == layer4.MissingIntent:

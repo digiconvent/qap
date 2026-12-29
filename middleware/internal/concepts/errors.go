@@ -18,7 +18,7 @@ type Error struct {
 }
 
 func (e Error) Send(ctx fiber.Ctx) error {
-	return ctx.Status(e.Status).JSON(e.Body)
+	return SendProblem(ctx, e.Status, e.Body)
 }
 
 func failure(status int, message string) Error {

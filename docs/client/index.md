@@ -20,7 +20,7 @@ Every name below has its own page and its own code: `c` for the client, a letter
 
 ## [Layer 4: atomic](layer-4/summary.md)
 
-[cA1 Is discovery](layer-4/is-discovery.md) · [cA2 Is success](layer-4/is-success.md) · [cA3 Is view](layer-4/is-view.md) · [cA4 Not QAP](layer-4/not-qap.md) · [cA5 Read body](layer-4/read-body.md) · [cA6 Read facts](layer-4/read-facts.md) · [cA7 Read policy](layer-4/read-policy.md) · [cA8 Read refusal](layer-4/read-refusal.md) · [cA9 Version mismatch](layer-4/version-mismatch.md) · [cA10 Vote value](layer-4/vote-value.md)
+[cA1 Is discovery](layer-4/is-discovery.md) · [cA2 Is success](layer-4/is-success.md) · [cA3 Is view](layer-4/is-view.md) · [cA4 Not QAP](layer-4/not-qap.md) · [cA5 Read body](layer-4/read-body.md) · [cA6 Read facts](layer-4/read-facts.md) · [cA7 Read policy](layer-4/read-policy.md) · [cA8 Read refusal](layer-4/read-refusal.md) · [cA9 Version mismatch](layer-4/version-mismatch.md) · [cA10 Vote value](layer-4/vote-value.md) · [cA11 Read grant](layer-4/read-grant.md)
 
 ## [States](states/summary.md)
 
@@ -28,7 +28,7 @@ Every name below has its own page and its own code: `c` for the client, a letter
 
 ## [Concepts](concepts/summary.md)
 
-[cC1 Comment](concepts/comment.md) · [cC2 Counts](concepts/counts.md) · [cC3 Endpoint options](concepts/endpoint-options.md) · [cC4 Policy reference](concepts/policy-reference.md) · [cC5 Policy settings](concepts/policy-settings.md) · [cC6 Result](concepts/result.md) · [cC7 Submission facts](concepts/submission-facts.md) · [cC8 Submission state](concepts/submission-state.md) · [cC9 Version](concepts/version.md) · [cC10 Vote choice](concepts/vote-choice.md)
+[cC1 Comment](concepts/comment.md) · [cC2 Counts](concepts/counts.md) · [cC3 Endpoint options](concepts/endpoint-options.md) · [cC4 Policy reference](concepts/policy-reference.md) · [cC5 Policy settings](concepts/policy-settings.md) · [cC6 Result](concepts/result.md) · [cC7 Submission facts](concepts/submission-facts.md) · [cC8 Submission state](concepts/submission-state.md) · [cC9 Version](concepts/version.md) · [cC10 Vote choice](concepts/vote-choice.md) · [cC11 Grant](concepts/grant.md)
 
 ## [Supplied by the app](app/summary.md)
 

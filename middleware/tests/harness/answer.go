@@ -33,7 +33,7 @@ func (a Answer) Votes(kind string) int {
 }
 
 func (a Answer) Message() string {
-	message, _ := a.Body["error"].(string)
+	message, _ := a.Body["detail"].(string)
 	return message
 }
 

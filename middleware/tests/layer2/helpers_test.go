@@ -109,6 +109,14 @@ func stubEligible(user string, policy concepts.Policy) bool {
 	return librarians[user]
 }
 
+func stubFindGrant(user string, permissions []string) (concepts.Grant, bool) {
+	if user != "reader" {
+		return concepts.Grant{}, false
+	}
+	left := 2
+	return concepts.Grant{ReadsLeft: &left}, true
+}
+
 func stubPolicyLookup(permission string) []concepts.Policy {
 	if permission == "library.book.123.delete" {
 		return []concepts.Policy{twoLibrarians}
@@ -199,6 +207,7 @@ func newHarness() *harness {
 			return s
 		},
 		RecordWithdrawal: func(s concepts.Submission) {},
+		FindGrant:        stubFindGrant,
 	}
 	h.intents = layer2.New(h.dependencies)
 	return h
@@ -265,7 +274,7 @@ func (h *harness) send(t *testing.T, name string, user string, headers map[strin
 }
 
 func (r response) error() string {
-	message, _ := r.body["error"].(string)
+	message, _ := r.body["detail"].(string)
 	return message
 }
 

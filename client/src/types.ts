@@ -18,6 +18,13 @@ export interface PolicySettings extends PolicyReference {
   deadlineSeconds: number | null
   extensionSeconds: number | null
   withholdPermitted: boolean
+  readCount: number | null
+  readSeconds: number | null
+}
+
+export interface Grant {
+  readsLeft: number | null
+  until: number | null
 }
 
 export interface Comment {
@@ -96,6 +103,7 @@ export interface Discovered {
   permission: string
   version: string
   policies: PolicySettings[]
+  grant: Grant | null
   submit(policy: PolicyReference, body?: string): Promise<SubmissionState>
 }
 
@@ -131,6 +139,12 @@ export interface WireDiscovery {
   endpoint: string
   permission: string
   policies: WirePolicy[]
+  grant?: WireGrant | null
+}
+
+export interface WireGrant {
+  reads_left: number | null
+  until: number | null
 }
 
 export interface WirePolicy {
@@ -142,6 +156,8 @@ export interface WirePolicy {
   deadline_seconds: number | null
   extension_seconds?: number | null
   withhold_permitted: boolean
+  read_count?: number | null
+  read_seconds?: number | null
 }
 
 export interface Answer {

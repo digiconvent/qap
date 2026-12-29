@@ -12,6 +12,8 @@ type Policy struct {
 	WithholdPermitted bool
 	CommentsInAudit   bool
 	Anonymous         bool
+	ReadCount         *int
+	ReadSeconds       *int
 }
 
 type PolicyReference struct {

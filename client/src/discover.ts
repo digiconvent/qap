@@ -4,6 +4,7 @@ import { isDiscovery } from './is_discovery'
 import { isSuccess } from './is_success'
 import { notQap } from './not_qap'
 import { readRefusal } from './read_refusal'
+import { readGrant } from './read_grant'
 import { readPolicy } from './read_policy'
 import { submit } from './submit'
 import { version } from './version'
@@ -22,6 +23,7 @@ export async function discover(options: EndpointOptions): Promise<Discovered | R
     permission: body.permission,
     version,
     policies: body.policies.map(readPolicy),
+    grant: readGrant(body.grant),
     submit: (policy: PolicyReference, requestBody?: string) => submit(options, policy.id, requestBody),
   }
 }

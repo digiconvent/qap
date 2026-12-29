@@ -23,7 +23,7 @@ describe('submit', () => {
 
   it('is refused with the acceptable policies when no policy is given', async () => {
     const fake = fakeSend()
-    fake.answer(406, { error: 'QAP policy id header required', hint: 'Specify X-QAP-Policy-ID', acceptable_policies: [{ id: 'peer review', name: 'peer review' }] })
+    fake.answer(406, { detail: 'QAP policy id header required', hint: 'Specify X-QAP-Policy-ID', acceptable_policies: [{ id: 'peer review', name: 'peer review' }] })
     const submitted = await openEndpoint({ path: '/x', method: 'POST', send: fake.send }).submit('')
 
     expect(submitted).toEqual({ kind: 'refused', status: 406, message: 'QAP policy id header required', hint: 'Specify X-QAP-Policy-ID', acceptablePolicies: [{ id: 'peer review', name: 'peer review' }], problems: {} })

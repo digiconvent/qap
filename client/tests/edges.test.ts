@@ -19,7 +19,7 @@ describe('answers at the edges', () => {
 
   it('refuses a list that the server refuses', async () => {
     const fake = fakeSend()
-    fake.answer(401, { error: 'unauthorized' })
+    fake.answer(401, { detail: 'unauthorized' })
     expect(await openEndpoint({ path: '/x', method: 'POST', send: fake.send }).list()).toMatchObject({ kind: 'refused', status: 401, message: 'unauthorized' })
   })
 

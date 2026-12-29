@@ -38,6 +38,7 @@ func (f *settlingStore) Get(id string) (concepts.Submission, bool) {
 type settlingRecorder struct {
 	executed []concepts.Submission
 	audited  []concepts.AuditSummary
+	granted  []concepts.Submission
 }
 
 func (r *settlingRecorder) executor(s concepts.Submission) (concepts.Result, map[string]concepts.Change) {
@@ -49,6 +50,10 @@ func (r *settlingRecorder) Record(summary concepts.AuditSummary) {
 	r.audited = append(r.audited, summary)
 }
 
+func (r *settlingRecorder) giveGrant(s concepts.Submission, now int64) {
+	r.granted = append(r.granted, s)
+}
+
 func seventy() time.Time {
 	return time.Unix(70, 0)
 }
@@ -58,7 +63,7 @@ func pendingSettlement() *settlingStore {
 }
 
 func execute(store *settlingStore, r *settlingRecorder) func(concepts.Submission) concepts.Submission {
-	return layer3.NewExecution(layer3.ExecutionDependencies{Store: store, Executor: r.executor, AuditTrail: r, Now: seventy})
+	return layer3.NewExecution(layer3.ExecutionDependencies{Store: store, Executor: r.executor, AuditTrail: r, GiveGrant: r.giveGrant, Now: seventy})
 }
 
 // execution resolves the submission, runs the executor, stores the result and writes the audit summary
@@ -71,6 +76,9 @@ func TestExecution(t *testing.T) {
 	}
 	if len(r.audited) != 1 || r.audited[0].Resolution != concepts.Executed || r.audited[0].Decided != 70 || r.audited[0].Changes["title"].After != "new" {
 		t.Fatalf("audited %+v", r.audited)
+	}
+	if len(r.granted) != 1 || r.granted[0].Result == nil {
+		t.Fatalf("expected the carried out submission to be offered a grant, got %+v", r.granted)
 	}
 }
 
@@ -111,7 +119,7 @@ func TestExecution_ResultThatCannotBeStored(t *testing.T) {
 func TestExecution_ExecutorThatPanics(t *testing.T) {
 	store, r := pendingSettlement(), &settlingRecorder{}
 	panicking := func(s concepts.Submission) (concepts.Result, map[string]concepts.Change) { panic("the host failed") }
-	got := layer3.NewExecution(layer3.ExecutionDependencies{Store: store, Executor: panicking, AuditTrail: r, Now: seventy})(store.s)
+	got := layer3.NewExecution(layer3.ExecutionDependencies{Store: store, Executor: panicking, AuditTrail: r, GiveGrant: r.giveGrant, Now: seventy})(store.s)
 
 	if got.Resolution != concepts.Executed || got.Result == nil || got.Result.Status != 500 || len(r.audited) != 1 {
 		t.Fatalf("got %+v, audited %d", got, len(r.audited))

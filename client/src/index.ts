@@ -7,6 +7,7 @@ export type {
   Endpoint,
   EndpointOptions,
   Executed,
+  Grant,
   Listed,
   Pending,
   PolicyReference,

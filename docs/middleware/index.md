@@ -16,7 +16,7 @@ Every name below has its own page and its own code: the letter names the layer, 
 
 ## [Layer 3: built from atomic parts](layer-3/summary.md)
 
-[B1 Carry out](layer-3/carry-out.md) · [B2 Cleanup](layer-3/cleanup.md) · [B3 Deadline timer](layer-3/deadline-timer.md) · [B4 Eligibility](layer-3/eligibility.md) · [B5 Execution](layer-3/execution.md) · [B6 Poll evaluation](layer-3/poll-evaluation.md) · [B7 Rejection](layer-3/rejection.md) · [B8 Resolution](layer-3/resolution.md) · [B9 Store](layer-3/store.md) · [B10 Voter count](layer-3/voter-count.md) · [B11 Withdrawal](layer-3/withdrawal.md)
+[B1 Carry out](layer-3/carry-out.md) · [B2 Cleanup](layer-3/cleanup.md) · [B3 Deadline timer](layer-3/deadline-timer.md) · [B4 Eligibility](layer-3/eligibility.md) · [B5 Execution](layer-3/execution.md) · [B6 Poll evaluation](layer-3/poll-evaluation.md) · [B7 Rejection](layer-3/rejection.md) · [B8 Resolution](layer-3/resolution.md) · [B9 Store](layer-3/store.md) · [B10 Voter count](layer-3/voter-count.md) · [B11 Withdrawal](layer-3/withdrawal.md) · [B12 Grants](layer-3/grants.md)
 
 ## [Layer 4: atomic](layer-4/summary.md)
 
