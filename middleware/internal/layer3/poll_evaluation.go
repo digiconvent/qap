@@ -18,7 +18,7 @@ func EvaluatePoll(s concepts.Submission, voterCount int, now int64) string {
 		return concepts.Rejected
 	}
 	deadlinePassed := layer4.DeadlinePassed(s.When, policy.DeadlineSeconds, now)
-	if criteriaMet(policy, counts.Favour, counts.Participation, voterCount) && (deadlinePassed || !vetoed(policy, counts.Against+undecided, voterCount)) {
+	if criteriaMet(policy, counts.Favour, counts.Participation, voterCount) && vetoSettled(policy, counts.Against+undecided, voterCount, deadlinePassed) {
 		return concepts.Executed
 	}
 	if !deadlinePassed {

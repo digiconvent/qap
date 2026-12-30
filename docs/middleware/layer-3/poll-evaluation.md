@@ -13,11 +13,9 @@ The checks run in this order:
 The undecided are the voters who have not voted in favour or against, withholders included, because they can still vote.
 
 1. Against votes reach the against [Required count](../layer-4/required-count.md): rejected. An against threshold of `0` disables this step.
-2. The criteria are met: the quorum is met (participation reaches the quorum [Required count](../layer-4/required-count.md), or there is no quorum) and favour votes reach the favour [Required count](../layer-4/required-count.md), capped at the voter count. Executed when the [Deadline](../layer-4/deadline.md) has passed, or when the against votes plus the undecided can no longer reach the against Required count.
+2. The criteria are met: the quorum is met (participation reaches the quorum [Required count](../layer-4/required-count.md), or there is no quorum) and favour votes reach the favour [Required count](../layer-4/required-count.md), capped at the voter count. Executed when the [Deadline](../layer-4/deadline.md) has passed or the policy cannot veto. A policy that can veto waits for its deadline, because votes can still change; without a deadline it executes once the against votes plus the undecided can no longer reach the against Required count.
 3. Deadline not passed: rejected when the policy has a deadline, the criteria stay out of reach even if every undecided voter votes in favour, and silence cannot pass (there is no [Extension](../concepts/extension.md), or someone voted against). Otherwise pending.
 4. Deadline passed: rejected, unless the policy has an Extension and nobody voted against. Then: executed once the extension has passed, otherwise pending. A submission that meets its criteria at the deadline or during the extension is executed by step 2 first.
-
-A policy with an against threshold and no deadline therefore waits until the veto is out of reach.
 
 ---
 
