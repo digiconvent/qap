@@ -13,15 +13,18 @@ func reaches(votes int, threshold int, voterCount int) bool {
 func EvaluatePoll(s concepts.Submission, voterCount int, now int64) string {
 	counts := layer4.CountVotes(s)
 	policy := s.Policy
-	vetoes := policy.AgainstThreshold != nil && *policy.AgainstThreshold != 0
-	if vetoes && reaches(counts.Against, *policy.AgainstThreshold, voterCount) {
+	undecided := max(voterCount-counts.Favour-counts.Against, 0)
+	if vetoed(policy, counts.Against, voterCount) {
 		return concepts.Rejected
 	}
-	quorumMet := policy.Quorum == nil || reaches(counts.Participation, *policy.Quorum, voterCount)
-	if quorumMet && counts.Favour >= layer4.RequiredFavourCount(policy.FavourThreshold, voterCount) {
+	deadlinePassed := layer4.DeadlinePassed(s.When, policy.DeadlineSeconds, now)
+	if criteriaMet(policy, counts.Favour, counts.Participation, voterCount) && (deadlinePassed || !vetoed(policy, counts.Against+undecided, voterCount)) {
 		return concepts.Executed
 	}
-	if !layer4.DeadlinePassed(s.When, policy.DeadlineSeconds, now) {
+	if !deadlinePassed {
+		if criteriaOutOfReach(policy, counts, undecided, voterCount) {
+			return concepts.Rejected
+		}
 		return concepts.Pending
 	}
 	if policy.ExtensionSeconds == nil || counts.Against > 0 {

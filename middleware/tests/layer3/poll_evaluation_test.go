@@ -48,6 +48,18 @@ func TestEvaluate(t *testing.T) {
 		{"a vote against before the deadline means no extension", concepts.Policy{FavourThreshold: 2, DeadlineSeconds: number(60), ExtensionSeconds: number(30)}, 1, 1, 0, 60, 5, concepts.Rejected},
 		{"the threshold met during the extension executes", concepts.Policy{FavourThreshold: 2, DeadlineSeconds: number(60), ExtensionSeconds: number(30)}, 2, 0, 0, 70, 5, concepts.Executed},
 		{"an extension without a deadline changes nothing", concepts.Policy{FavourThreshold: 2, ExtensionSeconds: number(30)}, 1, 0, 0, 9999, 5, concepts.Pending},
+		{"a fast approval waits while the undecided can still veto", concepts.Policy{FavourThreshold: 1, AgainstThreshold: number(2), DeadlineSeconds: number(60)}, 1, 0, 0, 0, 5, concepts.Pending},
+		{"withholders can still veto", concepts.Policy{FavourThreshold: 1, AgainstThreshold: number(2), DeadlineSeconds: number(60)}, 3, 0, 2, 0, 5, concepts.Pending},
+		{"an approval executes once the undecided can no longer veto", concepts.Policy{FavourThreshold: 1, AgainstThreshold: number(3), DeadlineSeconds: number(60)}, 3, 0, 0, 0, 5, concepts.Executed},
+		{"an approval executes once the undecided can no longer reach a percentage veto", concepts.Policy{FavourThreshold: 1, AgainstThreshold: number(-50), DeadlineSeconds: number(60)}, 3, 1, 0, 0, 5, concepts.Executed},
+		{"an approval that waited for the veto executes at the deadline", concepts.Policy{FavourThreshold: 1, AgainstThreshold: number(2), DeadlineSeconds: number(60)}, 1, 0, 0, 60, 5, concepts.Executed},
+		{"without a deadline an approval waits until the veto is out of reach", concepts.Policy{FavourThreshold: 1, AgainstThreshold: number(2)}, 1, 0, 0, 9999, 5, concepts.Pending},
+		{"a favour threshold out of reach rejects before the deadline", concepts.Policy{FavourThreshold: 3, DeadlineSeconds: number(60)}, 1, 3, 0, 0, 5, concepts.Rejected},
+		{"withholders keep the quorum within reach", concepts.Policy{FavourThreshold: 1, Quorum: number(4), DeadlineSeconds: number(60)}, 0, 0, 2, 0, 5, concepts.Pending},
+		{"a quorum above the members rejects before the deadline", concepts.Policy{FavourThreshold: 1, Quorum: number(9), DeadlineSeconds: number(60)}, 0, 0, 0, 0, 5, concepts.Rejected},
+		{"a favour threshold out of reach waits without a deadline", concepts.Policy{FavourThreshold: 3}, 1, 3, 0, 0, 5, concepts.Pending},
+		{"a quorum above the members waits while silence can still pass", concepts.Policy{FavourThreshold: 1, Quorum: number(9), DeadlineSeconds: number(60), ExtensionSeconds: number(30)}, 0, 0, 0, 0, 5, concepts.Pending},
+		{"a favour threshold out of reach rejects once silence can no longer pass", concepts.Policy{FavourThreshold: 3, DeadlineSeconds: number(60), ExtensionSeconds: number(30)}, 1, 3, 0, 0, 5, concepts.Rejected},
 	}
 	for _, c := range cases {
 		s := concepts.Submission{Policy: c.policy, Favour: votes(c.favour), Against: votes(c.against), Withhold: votes(c.withhold)}
